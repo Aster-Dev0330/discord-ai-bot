@@ -1,0 +1,27 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("net.dv8tion:JDA:5.0.0-beta.24")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass = 'com.limuru.discordaibot.DiscordBotApp'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
